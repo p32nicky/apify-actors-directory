@@ -900,9 +900,9 @@ function generateATSPost(state) {
 }
 
 const PLATFORM_ROTATION_V2 = [
-  'apify', 'apilayer', 'apify', 'bluehost',
-  'apify', 'apilayer', 'apify', 'base44',
-  'apify', 'bluehost',
+  'apilayer', 'apilayer', 'apilayer', 'apilayer',
+  'apilayer', 'apilayer', 'apilayer', 'apilayer',
+  'apilayer', 'apilayer',
 ];
 
 async function generatePost(state, index) {
