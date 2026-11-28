@@ -899,11 +899,10 @@ function generateATSPost(state) {
   };
 }
 
-// Own actors get heavy rotation — 6 out of 10 posts are ours
 const PLATFORM_ROTATION_V2 = [
-  'localgap', 'apilayer', 'enricher', 'bluehost',
-  'ats', 'apify', 'localgap', 'enricher',
-  'ats', 'localgap',
+  'apify', 'apilayer', 'apify', 'bluehost',
+  'apify', 'apilayer', 'apify', 'base44',
+  'apify', 'bluehost',
 ];
 
 async function generatePost(state, index) {
