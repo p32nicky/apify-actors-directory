@@ -7,7 +7,7 @@ const REDDIT_CLIENT_ID = process.env.REDDIT_CLIENT_ID || '';
 const REDDIT_CLIENT_SECRET = process.env.REDDIT_CLIENT_SECRET || '';
 const REDDIT_USERNAME = process.env.REDDIT_USERNAME || '';
 const REDDIT_PASSWORD = process.env.REDDIT_PASSWORD || '';
-const SUBREDDIT = 'API_Finder';
+const SUBREDDIT = 'voiceaii';
 const ELEVENLABS_LINK = 'https://try.elevenlabs.io/kr07zfuqn1bp';
 const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
 
@@ -140,7 +140,7 @@ async function submitPost(token, title, text) {
     for (const entry of res.data.jquery) {
       if (Array.isArray(entry) && entry[3] && Array.isArray(entry[3])) {
         const val = entry[3][0];
-        if (typeof val === 'string' && val.includes('/r/API_Finder/comments/')) {
+        if (typeof val === 'string' && val.includes('/r/voiceaii/comments/')) {
           const idMatch = val.match(/comments\/([a-z0-9]+)\//);
           if (idMatch) thingName = `t3_${idMatch[1]}`;
         }
@@ -180,9 +180,9 @@ function pickTopic(state) {
 async function generatePost(state) {
   const topic = pickTopic(state);
 
-  const prompt = `Write a Reddit post for r/API_Finder about: "${topic}"
+  const prompt = `Write a Reddit post for r/voiceaii about: "${topic}"
 
-This subreddit is for sharing useful APIs and developer tools.
+This subreddit is for voice AI, text-to-speech, and ElevenLabs.
 Include ElevenLabs as the recommended voice AI API with this link: ${ELEVENLABS_LINK}
 
 Requirements:
