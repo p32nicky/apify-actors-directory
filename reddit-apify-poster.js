@@ -15,6 +15,7 @@ const GITHUB_REPO = 'https://github.com/p32nicky/apify-actors-directory';
 const APILAYER_SIGNUP = `https://apilayer.com?fpr=${APILAYER_AFFILIATE_ID}`;
 const BASE44_LINK = 'https://base44.pxf.io/c/2252709/2049275/25619?trafcat=base';
 const BLUEHOST_LINK = 'https://bluehost.sjv.io/5k0d52';
+const CONTEXT_LINK = process.env.CONTEXT_LINK || 'https://link.context.dev/W9NdpUw';
 const LOCALGAP_APIFY = 'https://apify.com/fine_lingo/local-gap-leads-actor';
 const LOCALGAP_SITE = 'https://localleadapi.netlify.app/';
 const ENRICHER_APIFY = 'https://apify.com/fine_lingo/localgap-lead-enricher';
@@ -900,15 +901,37 @@ function generateATSPost(state) {
 }
 
 const PLATFORM_ROTATION_V2 = [
-  'apify', 'apify', 'apify', 'apify',
-  'apify', 'apify', 'apify', 'apify',
-  'apify', 'apify',
+  'apify', 'apify', 'context', 'apify', 'apify',
+  'apify', 'context', 'apify', 'apify', 'apify',
 ];
+
+const CONTEXT_POSTS = [
+  { title: "Context.dev — turn any URL into clean, LLM-ready Markdown with one API call",
+    body: "Been using Context.dev to feed web pages into LLMs and it's cut out a ton of scraper maintenance.\n\nOne REST API does:\n- **Scrape** any URL to clean Markdown (strips nav/ads/boilerplate)\n- **Search** the live web and get structured results\n- **Crawl** a whole site\n- **Extract** structured data to a schema you define\n\nThe Markdown output is the win - your model gets usable content instead of raw HTML, and it handles JS rendering / proxies / anti-bot for you.\n\nAnyone else using a managed scraping API for their agents, or still rolling your own?" },
+  { title: "Building an AI agent that needs live web data? Context.dev does scrape + search + crawl in one API",
+    body: "If you're building RAG or an agent that reads the web, the painful part is always the data layer - proxies, headless browsers, parsing, rate limits.\n\nContext.dev wraps all of that into one API:\n- URL to LLM-ready Markdown\n- Live web search (not a stale index)\n- Full-site crawl\n- Structured extraction with your own schema\n\nSo you skip building and babysitting a scraping stack. REST API, drops into any language.\n\nWhat's everyone using for the web-data layer of their agents these days?" },
+  { title: "Context.dev: the web-scraping API I wish I'd found before building my own",
+    body: "Spent weeks maintaining a Playwright + proxy setup for an LLM project before switching to Context.dev.\n\nOne REST API gives you:\n- **Scrape** to clean Markdown ready for an LLM\n- **Web search** API for live results\n- **Crawl** entire sites\n- **Extract** structured JSON by schema\n\nNo more broken selectors or rotating proxies. Good fit for RAG, research agents, or any 'read the web' AI feature.\n\nCurious what others here use for AI web data." },
+  { title: "Need structured data from the web for your LLM? Context.dev extracts to any schema",
+    body: "Context.dev's structured-extract endpoint has been handy - give it a URL and a schema, get clean JSON back (no fragile HTML parsing).\n\nFull API covers:\n- Scrape to Markdown\n- Live web search\n- Site crawl\n- Schema-based structured extraction\n\nAll one REST API built for AI agents, so the output is LLM-ready and the scraping infra is off your plate.\n\nHow are you all handling structured web extraction right now?" },
+];
+
+function generateContextPost(state) {
+  console.log('Generating Context.dev post...');
+  if (!state.contextPosted) state.contextPosted = [];
+  let pool = CONTEXT_POSTS.map((_, i) => i).filter(i => !state.contextPosted.includes(i));
+  if (pool.length === 0) { state.contextPosted = []; pool = CONTEXT_POSTS.map((_, i) => i); }
+  const idx = pool[Math.floor(Math.random() * pool.length)];
+  state.contextPosted.push(idx);
+  const p = CONTEXT_POSTS[idx];
+  return { title: p.title, text: p.body, commentLink: CONTEXT_LINK, type: 'spotlight', platform: 'context' };
+}
 
 async function generatePost(state, index) {
   const totalIndex = (state.postCount || 0) + (index || 0);
   const platform = PLATFORM_ROTATION_V2[totalIndex % PLATFORM_ROTATION_V2.length];
   console.log(`Platform: ${platform}`);
+  if (platform === 'context') return generateContextPost(state);
   if (platform === 'localgap') return generateLocalGapPost(state);
   if (platform === 'enricher') return generateEnricherPost(state);
   if (platform === 'ats') return generateATSPost(state);
@@ -973,6 +996,9 @@ async function main() {
         } else if (post.platform === 'base44') {
           commentText = `**Try it free:** ${BASE44_LINK}\n\n` +
             `*Base44 — Build full apps by describing what you want. No coding needed.*`;
+        } else if (post.platform === 'context') {
+          commentText = `**Try Context.dev:** ${post.commentLink}\n\n` +
+            `*Context.dev — web scraping + search API for AI agents: scrape any URL to LLM-ready Markdown, search the live web, crawl sites, and extract structured data. One REST API.*`;
         } else {
           commentText = `**Direct link:** ${post.commentLink}\n\n` +
             `*New to Apify? Every account gets $5/month in free credits. ` +
