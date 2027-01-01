@@ -901,8 +901,8 @@ function generateATSPost(state) {
 }
 
 const PLATFORM_ROTATION_V2 = [
-  'apify', 'apify', 'context', 'apify', 'apify',
-  'apify', 'context', 'apify', 'apify', 'apify',
+  'apify', 'apify', 'apify', 'apify', 'apify',
+  'apify', 'apify', 'apify', 'apify', 'apify',
 ];
 
 const CONTEXT_POSTS = [
